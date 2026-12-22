@@ -9,10 +9,10 @@
 
 ### Манифесты
 
-- [task1-configmap/configmap-web.yaml](task1-configmap/configmap-web.yaml) — ConfigMap `web-content` со страницей `index.html`
-- [task1-configmap/nginx-configmap.yaml](task1-configmap/nginx-configmap.yaml) — ConfigMap `nginx-config` с `default.conf`
-- [task1-configmap/deployment.yaml](task1-configmap/deployment.yaml) — Deployment `web-app` с двумя контейнерами: nginx (порт 80) и multitool (порт 8080)
-- [task1-configmap/service.yaml](task1-configmap/service.yaml) — Service `web-app-svc`
+- [task1-configmap/configmap-web.yaml](configmap-web.yaml) — ConfigMap `web-content` со страницей `index.html`
+- [task1-configmap/nginx-configmap.yaml](nginx-configmap.yaml) — ConfigMap `nginx-config` с `default.conf`
+- [task1-configmap/deployment.yaml](deployment.yaml) — Deployment `web-app` с двумя контейнерами: nginx (порт 80) и multitool (порт 8080)
+- [task1-configmap/service.yaml](service.yaml) — Service `web-app-svc`
 
 Ключевые моменты решения:
 
@@ -59,7 +59,7 @@ curl http://localhost:8081
 
 ### Скриншоты
 
-![Проверка страницы из ConfigMap через curl](screenshots/task1-curl.png)
+![Проверка страницы из ConfigMap через curl](task1_curl.png)
 
 ---
 
@@ -81,8 +81,8 @@ kubectl create secret tls tls-secret \
 
 ### Манифесты
 
-- [task2-tls/secret-tls.yaml](task2-tls/secret-tls.yaml) — Secret `tls-secret` типа `kubernetes.io/tls` (создан командой выше, поля `data` заполнены base64 автоматически)
-- [task2-tls/ingress-tls.yaml](task2-tls/ingress-tls.yaml) — Ingress `web-app-ingress`:
+- [task2-tls/secret-tls.yaml](secret-tls.yaml) — Secret `tls-secret` типа `kubernetes.io/tls` (создан командой выше, поля `data` заполнены base64 автоматически)
+- [task2-tls/ingress-tls.yaml](ingress-tls.yaml) — Ingress `web-app-ingress`:
   - `ingressClassName: nginx`
   - секция `tls` с `secretName: tls-secret` и host `myapp.example.com`
   - маршрутизация на Service `web-app-svc:80` из задания 1
@@ -120,7 +120,7 @@ curl -kv https://myapp.example.com
 
 ### Скриншоты
 
-![curl -kv https://myapp.example.com](screenshots/task2-curl.png)
+![curl -kv https://myapp.example.com](task2_curl.png)
 
 ---
 
@@ -152,10 +152,10 @@ CN=`developer` — именно по нему кластер определяе�
 
 ### Манифесты
 
-- [task3-rbac/role-pod-reader.yaml](task3-rbac/role-pod-reader.yaml) — Role `pod-reader` в namespace `default`:
+- [task3-rbac/role-pod-reader.yaml](role-pod-reader.yaml) — Role `pod-reader` в namespace `default`:
   - `pods`: verbs `get`, `list`, `watch`
   - `pods/log`: verbs `get`, `list`
-- [task3-rbac/rolebinding-developer.yaml](task3-rbac/rolebinding-developer.yaml) — RoleBinding `developer-can-read-pods`: привязывает Role `pod-reader` к User `developer`
+- [task3-rbac/rolebinding-developer.yaml](rolebinding-developer.yaml) — RoleBinding `developer-can-read-pods`: привязывает Role `pod-reader` к User `developer`
 
 ```bash
 kubectl apply -f task3-rbac/role-pod-reader.yaml -f task3-rbac/rolebinding-developer.yaml
@@ -204,5 +204,5 @@ kubectl config use-context microk8s
 
 ### Скриншоты
 
-![Разрешённые действия developer](screenshots/task3-allowed.png)
-![Запрещённые действия developer — Forbidden](screenshots/task3-forbidden.png)
+![Разрешённые действия developer](task3_allowed.png)
+![Запрещённые действия developer — Forbidden](task3_forbidden.png)
