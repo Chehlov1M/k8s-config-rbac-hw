@@ -20,7 +20,7 @@ kubectl port-forward svc/web-app-svc 8081:80 &
 curl http://localhost:8081
 \`\`\`
 
-![Проверка страницы из ConfigMap](screenshots/task1-curl.png)
+![Проверка страницы из ConfigMap](screenshots/task1_curl.png)
 
 ---
 
@@ -42,7 +42,7 @@ kubectl create secret tls tls-secret \
 [task2-tls/ingress-tls.yaml](task2-tls/ingress-tls.yaml)
 
 ### Проверка
-![curl -kv https://myapp.example.com](screenshots/task2-curl.png)
+![curl -kv https://myapp.example.com](screenshots/task2_curl.png)
 
 ---
 
@@ -62,5 +62,5 @@ kubectl get pods        # ок
 kubectl delete pod ...  # Forbidden
 \`\`\`
 
-![Разрешённые действия](screenshots/task3-allowed.png)
-![Запрещённые действия](screenshots/task3-forbidden.png)
+![Разрешённые действия](screenshots/task3_allowed.png)
+![Запрещённые действия](screenshots/task3_forbidden.png)
