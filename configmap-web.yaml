@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-content
+  namespace: default
+  labels:
+    app: web-app
+data:
+  # Ключ будет примонтирован как файл index.html в корень веб-сервера
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Страница из ConfigMap</title>
+    </head>
+    <body>
+      <h1>Привет от Kubernetes!</h1>
+      <p>Эта страница подключена через ConfigMap web-content</p>
+    </body>
+    </html>

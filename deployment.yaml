@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  labels:
+    app: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      # Первый контейнер: веб-сервер nginx
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        # Страница из ConfigMap вместо дефолтной
+        - name: web-content
+          mountPath: /usr/share/nginx/html
+        # Конфиг nginx: чтобы не конфликтовать с multitool, указываем порт 80
+        - name: nginx-config
+          mountPath: /etc/nginx/conf.d
+      # Второй контейнер: multitool (curl, dig, net-tools и пр.)
+      - name: multitool
+        image: wbitt/network-multitool
+        env:
+        - name: HTTP_PORT
+          value: "8080"        # multitool слушает 8080, чтобы не конфликтовать с nginx
+        - name: HTTPS_PORT
+          value: "8443"
+        ports:
+        - containerPort: 8080
+      volumes:
+      - name: web-content
+        configMap:
+          name: web-content    # имя ConfigMap из configmap-web.yaml
+      - name: nginx-config
+        configMap:
+          name: nginx-config
