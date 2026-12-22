@@ -3,7 +3,6 @@
 **Кластер:** MicroK8S (single-node, нода `misha`, IP `192.168.0.16`)
 **CNI:** Calico
 **Ingress-контроллер:** Traefik (в namespace `ingress`)
-**Выполнил:** Миша
 
 ## Задание 1: Deployment с ConfigMap (nginx + multitool)
 
