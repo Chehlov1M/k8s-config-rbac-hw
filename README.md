@@ -204,5 +204,5 @@ kubectl config use-context microk8s
 
 ### Скриншоты
 
-![Разрешённые действия developer](task3_allowed.png)
-![Запрещённые действия developer — Forbidden](task3_forbidden.png)
+![Разрешённые и запрещенные действия developer](task3_allowed_forbidden.png)
+
